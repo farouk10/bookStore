@@ -1,0 +1,38 @@
+<section class="booksContainer">
+    <div *ngFor="let book of books; let i = index" class="card" style="width: 18rem;">
+        <img role="button" [routerLink]="['/bookDetails', book.id]" [src]="book.couverture" class="card-img-top" alt="Book Cover">
+        <div  class="card-body">
+            <h5 role="button" [routerLink]="['/bookDetails', book.id]" class="card-title">{{book.titre}}</h5>
+           <!-- <h5 class="text-success mb-4">{{book.prix}} MAD</h5>-->
+
+           
+            
+           @if (book.promo) {
+                <div class="pricePr">
+                    <p [ngStyle]="{'color': (book.prix >50) ? 'red' : 'green'}" >{{book.prix}} MAD</p> <strong [ngClass]="{'promp': book.promo == true}">ON SALE</strong>
+                </div>
+                
+                
+            }@else {
+                <p [ngStyle]="{'color': (book.prix >50) ? 'red' : 'green'}" >{{book.prix}} MAD</p>
+            }
+
+            <!-- <p class="card-text">{{book.desc}}</p> -->
+            <a [routerLink]="['/bookDetails', book.id]" class="btn btn-primary">Book Details</a>
+            
+<!--             <button class="btn btn-secondary mt-2" [disabled]="book.golabalQty === 0">
+                {{ book.golabalQty === 0 ? 'Out of Stock' : 'Add to Cart' }}
+            </button> -->
+            <button 
+    class="btn btn-secondary mt-2" 
+    (click)="addToCart(book)"
+    [disabled]="book.golabalQty <= 0">
+    @if (book.golabalQty > 0) {
+        Add to Cart
+    } @else {
+        Out of Stock
+    }
+</button>
+        </div>
+    </div>
+</section>

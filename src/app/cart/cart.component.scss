@@ -1,0 +1,50 @@
+:host {
+    display: block;
+    min-height: 450px;
+    padding-bottom: 20px;
+}
+
+.btn-primary {
+    background-color: #343a40; 
+    border-color: #343a40; 
+}
+
+.btn-primary:hover {
+    background-color: #898989; 
+    border-color: #898989;
+}
+
+.card-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.text-success {
+    color: #28a745 !important;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+}
+
+@media (max-width: 768px) {
+    .d-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .btn.w-100 {
+        margin-bottom: 10px;
+    }
+}

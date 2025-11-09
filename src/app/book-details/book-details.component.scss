@@ -1,0 +1,22 @@
+:host {
+    display: block;
+    min-height: 450px;
+    padding-bottom: 20px;
+}
+
+.btn-primary {
+    background-color: #343a40; 
+    border-color: #343a40; 
+}
+
+.btn-primary:hover {
+    background-color: #898989; 
+    border-color: #898989;
+}
+
+.book-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
